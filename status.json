@@ -1,0 +1,21 @@
+{
+ "checkedAt": "2027-01-02T18:20:59.682Z",
+ "changedAt": "2027-01-02T14:21:02.231Z",
+ "status": "In Port",
+ "ships": [
+  {
+   "name": "CONTSHIP IVY",
+   "arrival": "2027-01-02T12:00:00.000Z",
+   "departure": "2027-01-04T09:30:00.000Z",
+   "previousPort": "Piraeus",
+   "nextPort": "Piraeus",
+   "visits": "First visit since October 2025"
+  }
+ ],
+ "next": {
+  "name": "CMA CGM SALAMANQUE",
+  "eta": "2027-01-04T10:30:00.000Z"
+ },
+ "problems": [],
+ "card": "50c2966bba81"
+}

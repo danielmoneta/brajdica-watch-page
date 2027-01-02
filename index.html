@@ -1,0 +1,108 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#cfe3ea"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png?v=2"><link rel="apple-touch-icon" href="icon-180.png?v=2"><title>Brajdica Watch</title>
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:#113b4a;color:#0f2f3c;font:17px/1.4 "Segoe UI",Roboto,system-ui,sans-serif}
+main{flex:1;display:flex;flex-direction:column}
+h1,h2,.port{font-family:Bahnschrift,"DIN Alternate","Roboto Condensed",sans-serif-condensed,"Segoe UI",system-ui,sans-serif;font-weight:600;overflow-wrap:anywhere}
+#old{display:none;padding:12px 20px;background:#f6ecde;color:#704720;text-align:center;font-weight:700}#old.on{display:block}
+.ships{flex:1;display:flex;flex-direction:column}
+.ship{flex:1;display:flex;flex-direction:column;min-width:0}
+.sky,.sea{container-type:inline-size;min-width:0}
+.sky{display:flex;flex-direction:column;background:linear-gradient(#cfe3ea,#f4f8f7)}
+header{display:flex;flex-direction:column;align-items:flex-start;padding:20px 20px 28px}
+h2{margin:12px 0 4px;font-size:clamp(34px,10.5cqw,46px);line-height:1.05}
+.pill{order:-1;border-radius:99px;padding:5px 16px;color:#fff;font-weight:600}
+.about{color:#3d5a66}.about span{white-space:nowrap}
+.visits{color:#1d5f4b;font-weight:600;text-wrap:balance}
+.flag{display:inline-block;width:1.35em;height:.9em;vertical-align:-.08em}.flag svg{display:block;width:100%;height:100%}
+.scene{position:relative;margin-top:auto;padding:0 10px 3px;overflow:hidden}
+.scene img{position:relative;display:block;margin:0 auto;width:auto;height:auto;max-width:100%;max-height:46vh}
+.wave{position:absolute;left:0;right:0;bottom:0;height:calc(1.1cqw + 9px);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 40' preserveAspectRatio='none'%3E%3Cpath d='M0 8q40 -12 80 0t80 0V37H0Z' fill='%231f6377'/%3E%3C/svg%3E") 0 2px/120px 100% repeat-x}
+.wave.front{opacity:.72}
+.sea{flex:1;position:relative;margin-top:-1px;background:linear-gradient(#1f6377,#174f61 60%,#164b5c);color:#fff}
+ol{list-style:none;margin:0;padding:27px 20px 8px}
+li{position:relative;padding:0 0 24px 38px}
+li:last-child{padding-bottom:14px}
+.dot{position:absolute;left:1px;top:7px;width:20px;height:20px;border-radius:50%;border:4px solid #fff;background:#174f61;z-index:1}
+.here .dot,.mark{background:#ffc857;border:0;box-shadow:0 0 0 4px #1a5669}
+.leg{--dots:radial-gradient(circle,#ffffffa6 1.6px,#0000 2px);position:absolute;left:9px;top:17px;width:4px;height:100%;background:var(--dots) 0 0/4px 11px}
+.leg i{position:absolute;inset:0;height:var(--done);background:#fff}
+.mark{position:absolute;left:-8px;top:var(--done);width:20px;height:20px;margin-top:-10px;border-radius:50%}
+.port{display:block;font-size:29px;line-height:1.15}
+.port .flag{margin-left:.3em}
+.pale{color:#b5d2da}
+.old{display:none}
+.prior span{white-space:nowrap}.prior .flag{margin-left:.3em}
+footer{background:linear-gradient(#164b5c,#113b4a);color:#fff;padding:0 20px 24px}
+footer>div{border-top:2px solid #ffffff38;padding-top:16px;display:flex;flex-direction:column;gap:14px}
+footer b{font-weight:600;font-size:19px}
+small{font-size:14px}
+.when{white-space:nowrap}
+@container (min-width:760px){
+ header{flex-flow:row wrap;justify-content:space-between;align-items:center;gap:4px 24px;padding:3.2cqw 4cqw 2.4cqw}
+ h2{flex:1 1 70%;margin:0;font-size:clamp(46px,6.2cqw,104px)}
+ .pill{order:0;font-size:clamp(18px,1.8cqw,30px);padding:.3em 1em}
+ .about,.visits{font-size:clamp(18px,1.6cqw,28px)}.visits{margin-left:auto;text-align:right}
+ .scene{padding:0 4cqw 4px}
+ .scene img{max-height:40vh}
+ ol{padding:37px 4cqw 16px;display:grid;grid-template-columns:repeat(3,1fr)}
+ li,li:last-child{padding:40px 24px 16px 0;font-size:clamp(17px,1.55cqw,27px)}
+ .dot{left:0;top:0}
+ .leg{left:10px;top:8px;width:100%;height:4px;background:var(--dots) 0 0/14px 4px}
+ .leg i{width:var(--done);height:auto}
+ .mark{left:var(--done);top:-8px;margin:0 0 0 -10px}
+ .port{font-size:clamp(30px,3.2cqw,58px)}
+}
+@container (min-width:1000px){
+ .past1{grid-template-columns:.6fr repeat(3,1fr)}.past2{grid-template-columns:.6fr .6fr repeat(3,1fr)}
+ .past1 .port{font-size:clamp(28px,2.8cqw,54px)}.past2 .port{font-size:clamp(26px,2.5cqw,48px)}
+ li.old{display:block}.prior{display:none}
+ .old .dot{width:14px;height:14px;top:3px;border:0;background:#fff}
+ li.old .port{margin-top:.3em;font:600 clamp(16px,1.55cqw,29px)/1.25 "Segoe UI",Roboto,system-ui,sans-serif;color:#dbe9ed}
+}
+@media (min-width:700px){
+ footer{padding:0 4vw 24px}
+ footer>div{flex-direction:row;justify-content:space-between;align-items:flex-end}
+ .end{text-align:right}
+}
+@media (min-width:1000px){
+ .many{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr))}
+ .many .ship{display:grid;grid-template-rows:subgrid;grid-row:span 2}
+ .many .scene img{max-height:34vh}
+ .many .ship+.ship .sea::before{content:"";position:absolute;left:-1px;top:36px;bottom:20px;width:2px;background:#ffffff38}
+}
+/* Phones held upright: tight enough for one ship to fit a Galaxy Fold's cover screen (about 381 x 745) without scrolling. */
+@media (max-width:699px){
+ body{line-height:1.3}
+ header{padding:14px 20px 8px}
+ h2{margin:7px 0 3px;font-size:clamp(32px,10cqw,46px)}
+ .pill{padding:4px 14px}
+ .about,.visits{font-size:15px}
+ ol{padding:16px 20px 2px}
+ li{padding-bottom:11px}li:last-child{padding-bottom:8px}
+ .leg:has(.mark){--done:50%!important}
+ li div:has(+.where),.where{display:inline}
+ .where::before{content:" \b7  "}
+ footer{padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+ footer>div{padding-top:8px;gap:6px}
+}</style></head>
+<body><div id="old" role="status"></div>
+<main data-card="50c2966bba81" data-checked="2027-01-02T18:20:59.682Z"><div class="ships">
+<article class="ship"><div class="sky"><header><h2>CONTSHIP IVY</h2><span class="pill" style="background:#1d6b53">In port</span><div class="about"><span>Cargo ship ·</span> <span><span class="flag" aria-hidden="true"><svg x="0" y="0" width="60" height="40" viewBox="0 0 60 40"><rect x="0" y="0" width="60" height="40" fill="#fff"/><path d="M17 19L22 18L25 14L33 14L38 12L46 7L42 13L41 17L36 21L29 24L22 23Z" fill="#d57800"/><path d="M22 27Q29 32 30 32Q31 32 38 27" stroke="#4e5b31" stroke-width="2.6" fill="none"/><rect x=".6" y=".6" width="58.8" height="38.8" fill="none" stroke="#17333e" stroke-opacity=".35" stroke-width="1.2"/></svg></span> Cyprus ·</span> <span>built 2007 ·</span> <span>141 × 20 m</span></div><div class="visits">First visit since October 2025</div></header>
+<div class="scene"><div class="wave"></div><img src="ship-1.png?v=50c2966bba81" width="1400" height="518" alt="Drawing of CONTSHIP IVY"><div class="wave front"></div></div></div>
+<div class="sea"><ol aria-label="Voyage" class="past2"><li class="old"><span class="leg" style="--done:100%"><i></i></span><span class="dot"></span><span class="port">Valencia<span class="flag" aria-hidden="true"><svg x="0" y="0" width="60" height="40" viewBox="0 0 60 40"><rect x="0" y="0" width="60" height="10.05" fill="#aa151b"/><rect x="0" y="10" width="60" height="20.05" fill="#f1bf00"/><rect x="0" y="30" width="60" height="10.05" fill="#aa151b"/><rect x="16" y="14" width="9" height="11" fill="#aa151b"/><rect x="18" y="16" width="2.6" height="3.4" fill="#f1bf00"/><rect x="20.8" y="19.6" width="2.6" height="3.4" fill="#f1bf00"/><rect x="13.2" y="15" width="1.8" height="10" fill="#c8b9a8"/><rect x="26" y="15" width="1.8" height="10" fill="#c8b9a8"/><rect x="17" y="11.5" width="7" height="2" fill="#ad8b00"/><rect x=".6" y=".6" width="58.8" height="38.8" fill="none" stroke="#17333e" stroke-opacity=".35" stroke-width="1.2"/></svg></span></span><div class="pale where">15 Dec</div></li><li class="old"><span class="leg" style="--done:100%"><i></i></span><span class="dot"></span><span class="port">Casablanca<span class="flag" aria-hidden="true"><svg x="0" y="0" width="60" height="40" viewBox="0 0 60 40"><rect x="0" y="0" width="60" height="40" fill="#c1272d"/><path d="M30 10.5L35.6 27.7L21 17.1H39L24.4 27.7Z" fill="none" stroke="#006233" stroke-width="1.9"/><rect x=".6" y=".6" width="58.8" height="38.8" fill="none" stroke="#17333e" stroke-opacity=".35" stroke-width="1.2"/></svg></span></span><div class="pale where">18 Dec</div></li><li><span class="leg" style="--done:100%"><i></i></span><span class="dot"></span><span class="port">Piraeus<span class="flag" aria-hidden="true"><svg x="0" y="0" width="60" height="40" viewBox="0 0 60 40"><rect x="0" y="0" width="60" height="4.4944444444444445" fill="#0d5eaf"/><rect x="0" y="4.444444444444445" width="60" height="4.4944444444444445" fill="#fff"/><rect x="0" y="8.88888888888889" width="60" height="4.4944444444444445" fill="#0d5eaf"/><rect x="0" y="13.333333333333334" width="60" height="4.4944444444444445" fill="#fff"/><rect x="0" y="17.77777777777778" width="60" height="4.4944444444444445" fill="#0d5eaf"/><rect x="0" y="22.22222222222222" width="60" height="4.4944444444444445" fill="#fff"/><rect x="0" y="26.666666666666664" width="60" height="4.4944444444444445" fill="#0d5eaf"/><rect x="0" y="31.111111111111107" width="60" height="4.4944444444444445" fill="#fff"/><rect x="0" y="35.55555555555555" width="60" height="4.4944444444444445" fill="#0d5eaf"/><rect x="0" y="0" width="22.2" height="22.2" fill="#0d5eaf"/><path d="M11.1 0V22.2M0 11.1H22.2" stroke="#fff" stroke-width="4.4" fill="none"/><rect x=".6" y=".6" width="58.8" height="38.8" fill="none" stroke="#17333e" stroke-opacity=".35" stroke-width="1.2"/></svg></span></span><div>Left 30 Dec, 13:13</div><div class="pale where">Greece</div><div class="prior"><span class="pale">Before that:</span> <span>Casablanca<span class="flag" aria-hidden="true"><svg x="0" y="0" width="60" height="40" viewBox="0 0 60 40"><rect x="0" y="0" width="60" height="40" fill="#c1272d"/><path d="M30 10.5L35.6 27.7L21 17.1H39L24.4 27.7Z" fill="none" stroke="#006233" stroke-width="1.9"/><rect x=".6" y=".6" width="58.8" height="38.8" fill="none" stroke="#17333e" stroke-opacity=".35" stroke-width="1.2"/></svg></span>,</span> <span>Valencia<span class="flag" aria-hidden="true"><svg x="0" y="0" width="60" height="40" viewBox="0 0 60 40"><rect x="0" y="0" width="60" height="10.05" fill="#aa151b"/><rect x="0" y="10" width="60" height="20.05" fill="#f1bf00"/><rect x="0" y="30" width="60" height="10.05" fill="#aa151b"/><rect x="16" y="14" width="9" height="11" fill="#aa151b"/><rect x="18" y="16" width="2.6" height="3.4" fill="#f1bf00"/><rect x="20.8" y="19.6" width="2.6" height="3.4" fill="#f1bf00"/><rect x="13.2" y="15" width="1.8" height="10" fill="#c8b9a8"/><rect x="26" y="15" width="1.8" height="10" fill="#c8b9a8"/><rect x="17" y="11.5" width="7" height="2" fill="#ad8b00"/><rect x=".6" y=".6" width="58.8" height="38.8" fill="none" stroke="#17333e" stroke-opacity=".35" stroke-width="1.2"/></svg></span></span></div></li><li class="here"><span class="leg" style="--done:0%"><i></i></span><span class="dot"></span><span class="port">Brajdica</span><div>Arrived 2 Jan, 13:00</div><div>Leaves 4 Jan, 10:30</div></li><li><span class="dot"></span><span class="port">Piraeus<span class="flag" aria-hidden="true"><svg x="0" y="0" width="60" height="40" viewBox="0 0 60 40"><rect x="0" y="0" width="60" height="4.4944444444444445" fill="#0d5eaf"/><rect x="0" y="4.444444444444445" width="60" height="4.4944444444444445" fill="#fff"/><rect x="0" y="8.88888888888889" width="60" height="4.4944444444444445" fill="#0d5eaf"/><rect x="0" y="13.333333333333334" width="60" height="4.4944444444444445" fill="#fff"/><rect x="0" y="17.77777777777778" width="60" height="4.4944444444444445" fill="#0d5eaf"/><rect x="0" y="22.22222222222222" width="60" height="4.4944444444444445" fill="#fff"/><rect x="0" y="26.666666666666664" width="60" height="4.4944444444444445" fill="#0d5eaf"/><rect x="0" y="31.111111111111107" width="60" height="4.4944444444444445" fill="#fff"/><rect x="0" y="35.55555555555555" width="60" height="4.4944444444444445" fill="#0d5eaf"/><rect x="0" y="0" width="22.2" height="22.2" fill="#0d5eaf"/><path d="M11.1 0V22.2M0 11.1H22.2" stroke="#fff" stroke-width="4.4" fill="none"/><rect x=".6" y=".6" width="58.8" height="38.8" fill="none" stroke="#17333e" stroke-opacity=".35" stroke-width="1.2"/></svg></span></span><div>Due 6 Jan, 14:48</div><div class="pale where">Greece</div></li></ol></div></article></div>
+<footer><div><div><div class="pale">Next at Brajdica</div><b>CMA CGM SALAMANQUE, <span class="when">4 Jan, 11:30</span></b></div>
+<div class="end"><div>Updated 2 Jan, 15:21</div><small class="pale">Rijeka time. Ship data: <a style="color:inherit" href="https://shiptrail.io">Shiptrail</a>. Not for navigation.</small></div></div></footer></main>
+<script>
+const old=document.getElementById('old');
+let checked=document.querySelector('main').dataset.checked;
+function show(){const h=(Date.now()-Date.parse(checked))/36e5;old.classList.toggle('on',h>3);if(h>3)old.textContent='This page may be out of date. Last checked '+new Date(checked).toLocaleString('en-GB',{timeZone:'Europe/Zagreb',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+' (Rijeka time).';}
+async function poll(){try{
+const s=await(await fetch('status.json?t='+Date.now(),{cache:'no-store'})).json();checked=s.checkedAt;
+const now=document.querySelector('main');
+if(s.card!==now.dataset.card){const d=new DOMParser().parseFromString(await(await fetch('index.html?t='+Date.now(),{cache:'no-store'})).text(),'text/html'),m=d.querySelector('main');if(m&&m.dataset.card===s.card){now.replaceWith(document.adoptNode(m));document.title=d.title;}}
+}catch{}show();}
+show();poll();setInterval(poll,3e5);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll();});
+</script></body></html>
